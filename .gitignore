@@ -144,6 +144,14 @@ ENV/
 env.bak/
 venv.bak/
 
+# macOS
+.DS_Store
+
+# Local project artifacts
+logs/
+agent_outputs/
+config/local_*.yaml
+
 # Spyder project settings
 .spyderproject
 .spyproject

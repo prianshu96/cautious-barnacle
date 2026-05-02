@@ -1,0 +1,109 @@
+# Agent Configuration
+# This file defines how the ML Econometrics toolkit integrates with AI agents
+
+tools:
+  enabled: true
+  auto_register: true
+  categories:
+    - ml
+    - timeseries
+    - econometrics
+    - utils
+    - financial
+
+# LLM Configuration
+llm:
+  # Provider can be: anthropic, openai, azure, etc.
+  provider: anthropic
+  model: claude-3-5-sonnet-20241022
+  temperature: 0.3  # Lower temp for deterministic analysis
+  max_tokens: 4096
+  
+  # Optional API configuration
+  api_key: ${ANTHROPIC_API_KEY}
+  api_base: https://api.anthropic.com
+
+# Tool Execution Settings
+execution:
+  timeout: 300  # Max seconds per tool execution
+  retry_count: 2
+  retry_backoff: 1.5
+  
+  # Resource limits
+  max_memory: 4096  # MB
+  max_threads: 4
+
+# Logging
+logging:
+  level: INFO
+  format: json
+  log_dir: ./logs
+  log_calls: true
+  log_results: true
+
+# Agent Behavior
+agent:
+  # Planning before execution
+  enable_planning: true
+  
+  # Reflection after execution
+  enable_reflection: true
+  
+  # Chain-of-thought reasoning
+  enable_cot: true
+  
+  # Maximum tool calls in a single workflow
+  max_tool_calls: 10
+  
+  # Whether to allow tool composition
+  allow_composition: true
+
+# Model-Specific Parameters
+models:
+  # ML models
+  ml_default_model: ridge
+  
+  # Time series
+  timeseries_default_method: arima
+  
+  # Econometrics
+  econometrics_default_estimator: ols
+  
+  # Cross-validation
+  cv_folds: 5
+  
+  # Random seed for reproducibility
+  random_seed: 42
+
+# Data Handling
+data:
+  # Max size for in-memory operations (MB)
+  max_memory_size: 1024
+  
+  # Chunk size for large datasets
+  chunk_size: 10000
+  
+  # Missing value handling default
+  missing_value_method: forward_fill
+  
+  # Data validation
+  validate_on_load: true
+  strict_mode: false
+
+# Output Configuration
+output:
+  # Format: json, markdown, plain
+  format: markdown
+  
+  # Include visualizations
+  include_plots: true
+  
+  # Plot format: png, svg, pdf
+  plot_format: png
+  
+  # Save outputs
+  save_outputs: true
+  output_dir: ./agent_outputs
+  
+  # Verbosity
+  verbose: true

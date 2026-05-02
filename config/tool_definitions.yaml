@@ -1,0 +1,320 @@
+# Tool Definitions
+# Specifications for ML Econometrics tools available to AI agents
+
+tools:
+  # ========================
+  # DATA UTILITIES TOOLS
+  # ========================
+  
+  load_data:
+    name: load_data
+    description: Load data from various file formats (CSV, Parquet, Excel)
+    category: utils
+    params:
+      filepath:
+        type: string
+        description: Path to the data file
+        required: true
+      format:
+        type: string
+        enum: [csv, parquet, excel, json]
+        description: File format (auto-detected if not specified)
+        required: false
+      **kwargs:
+        type: object
+        description: Additional arguments for the loader
+        required: false
+    returns:
+      type: dataframe
+      description: Loaded data as pandas DataFrame
+
+  clean_missing_values:
+    name: clean_missing_values
+    description: Handle missing values in data
+    category: utils
+    params:
+      data:
+        type: dataframe
+        description: Input data
+        required: true
+      method:
+        type: string
+        enum: [drop, forward_fill, backward_fill, interpolate, mean]
+        description: Method to handle missing values
+        required: false
+        default: drop
+      threshold:
+        type: float
+        description: Threshold for dropping columns (0-1)
+        required: false
+        default: 0.5
+    returns:
+      type: dataframe
+      description: Data with missing values handled
+
+  normalize_features:
+    name: normalize_features
+    description: Normalize features to zero mean and unit variance
+    category: utils
+    params:
+      data:
+        type: dataframe or array
+        description: Input features
+        required: true
+      method:
+        type: string
+        enum: [zscore, minmax, robust]
+        description: Normalization method
+        required: false
+        default: zscore
+    returns:
+      type: dataframe or array
+      description: Normalized features
+
+  # ========================
+  # VALIDATION TOOLS
+  # ========================
+
+  check_stationarity:
+    name: check_stationarity
+    description: Test if a time series is stationary (ADF test)
+    category: utils
+    params:
+      series:
+        type: array or series
+        description: Input time series
+        required: true
+      test:
+        type: string
+        enum: [adf, kpss]
+        description: Statistical test to use
+        required: false
+        default: adf
+    returns:
+      type: object
+      description: |
+        {
+          "is_stationary": boolean,
+          "p_value": float,
+          "test_statistic": float,
+          "critical_values": object
+        }
+
+  check_multicollinearity:
+    name: check_multicollinearity
+    description: Check for multicollinearity using VIF (Variance Inflation Factor)
+    category: utils
+    params:
+      data:
+        type: dataframe
+        description: Input features
+        required: true
+    returns:
+      type: dataframe
+      description: VIF values for each feature
+
+  # ========================
+  # TIME SERIES TOOLS
+  # ========================
+
+  forecast_timeseries:
+    name: forecast_timeseries
+    description: Forecast future values using ARIMA model
+    category: timeseries
+    params:
+      series:
+        type: array or series
+        description: Historical time series data
+        required: true
+      periods:
+        type: integer
+        description: Number of periods to forecast
+        required: true
+      method:
+        type: string
+        enum: [arima, exponential_smoothing, prophet]
+        description: Forecasting method
+        required: false
+        default: arima
+      confidence_level:
+        type: float
+        description: Confidence level for prediction intervals (0-1)
+        required: false
+        default: 0.95
+    returns:
+      type: object
+      description: |
+        {
+          "forecast": array,
+          "confidence_interval": {
+            "lower": array,
+            "upper": array
+          },
+          "method": string
+        }
+
+  analyze_timeseries:
+    name: analyze_timeseries
+    description: Perform comprehensive time series analysis
+    category: timeseries
+    params:
+      series:
+        type: array or series
+        description: Input time series
+        required: true
+    returns:
+      type: object
+      description: |
+        {
+          "stationarity": boolean,
+          "autocorrelation": array,
+          "seasonal_pattern": boolean,
+          "trend": string
+        }
+
+  # ========================
+  # MACHINE LEARNING TOOLS
+  # ========================
+
+  train_regressor:
+    name: train_regressor
+    description: Train a regression model
+    category: ml
+    params:
+      X:
+        type: dataframe or array
+        description: Feature matrix
+        required: true
+      y:
+        type: array or series
+        description: Target variable
+        required: true
+      model_type:
+        type: string
+        enum: [linear, ridge, lasso, elastic_net, random_forest, gradient_boosting]
+        description: Type of regression model
+        required: false
+        default: linear
+      test_size:
+        type: float
+        description: Fraction of data for testing (0-1)
+        required: false
+        default: 0.2
+    returns:
+      type: object
+      description: |
+        {
+          "model": object,
+          "train_score": float,
+          "test_score": float,
+          "cv_scores": array
+        }
+
+  train_classifier:
+    name: train_classifier
+    description: Train a classification model
+    category: ml
+    params:
+      X:
+        type: dataframe or array
+        description: Feature matrix
+        required: true
+      y:
+        type: array or series
+        description: Target variable (class labels)
+        required: true
+      model_type:
+        type: string
+        enum: [logistic, svm, random_forest, gradient_boosting, neural_network]
+        description: Type of classification model
+        required: false
+        default: logistic
+    returns:
+      type: object
+      description: |
+        {
+          "model": object,
+          "accuracy": float,
+          "precision": float,
+          "recall": float,
+          "f1_score": float
+        }
+
+  # ========================
+  # ECONOMETRICS TOOLS
+  # ========================
+
+  fit_ols_model:
+    name: fit_ols_model
+    description: Fit an Ordinary Least Squares (OLS) regression model
+    category: econometrics
+    params:
+      y:
+        type: array or series
+        description: Dependent variable
+        required: true
+      X:
+        type: dataframe or array
+        description: Independent variables
+        required: true
+    returns:
+      type: object
+      description: |
+        {
+          "coefficients": object,
+          "r_squared": float,
+          "adjusted_r_squared": float,
+          "f_statistic": float,
+          "p_values": object
+        }
+
+  # ========================
+  # FINANCIAL TOOLS
+  # ========================
+
+  calculate_returns:
+    name: calculate_returns
+    description: Calculate asset returns from price data
+    category: financial
+    params:
+      prices:
+        type: array or series
+        description: Asset prices
+        required: true
+      method:
+        type: string
+        enum: [simple, log]
+        description: Return calculation method
+        required: false
+        default: log
+    returns:
+      type: array or series
+      description: Calculated returns
+
+  calculate_portfolio_metrics:
+    name: calculate_portfolio_metrics
+    description: Calculate portfolio performance metrics
+    category: financial
+    params:
+      returns:
+        type: dataframe or array
+        description: Asset returns matrix
+        required: true
+      weights:
+        type: array
+        description: Portfolio weights (must sum to 1)
+        required: true
+      risk_free_rate:
+        type: float
+        description: Risk-free rate for Sharpe ratio calculation
+        required: false
+        default: 0.02
+    returns:
+      type: object
+      description: |
+        {
+          "return": float,
+          "volatility": float,
+          "sharpe_ratio": float,
+          "max_drawdown": float
+        }
