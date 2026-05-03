@@ -5,5 +5,6 @@ Enables function calling, tool registration, and agentic workflows.
 """
 
 from . import tools_registry
+from . import agent
 
-__all__ = ["tools_registry"]
+__all__ = ["tools_registry", "agent"]

@@ -1,18 +1,20 @@
 """
 Machine Learning Module
-Wrappers and custom implementations for classification, regression, and unsupervised learning.
+Wrappers and custom implementations for classification, regression, unsupervised learning, and deep learning.
 """
 
-# Classifiers
-# from .classifiers import ...
+from . import classifiers
+from . import regressors
+from . import unsupervised
+from . import feature_engineering
+from . import foundations
+from . import deep_learning
 
-# Regressors
-# from .regressors import ...
-
-# Unsupervised
-# from .unsupervised import ...
-
-# Feature Engineering
-# from .feature_engineering import ...
-
-__all__ = []
+__all__ = [
+    "classifiers",
+    "regressors",
+    "unsupervised",
+    "feature_engineering",
+    "foundations",
+    "deep_learning",
+]

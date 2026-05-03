@@ -4,12 +4,33 @@ This guide explains how to integrate ml_econometrics with AI agents (Claude, GPT
 
 ## Overview
 
-The ML Econometrics Toolkit is designed to work with AI agents through a standardized tool interface. Agents can:
+The ML Econometrics Toolkit is designed to work with AI agents through a standardized tool interface. Agents should operate at the workflow/pipeline level rather than directly invoking raw models. Agents can:
 
 - Discover available tools
 - Call tools with proper parameters
 - Chain multiple tool calls together
+- Execute domain-specific pipelines
 - Perform complex quantitative analysis workflows
+
+The recommended flow is:
+
+1. Agent request -> pipeline task
+2. Pipeline orchestrates estimation, forecasting, and optimization
+3. Pipeline returns decision + explanation
+
+This keeps the agents focused on decision systems, not low-level model internals.
+
+## Pipeline-Based Agent Example
+
+```python
+from ml_econometrics.agents.agent import DecisionAgent
+
+agent = DecisionAgent()
+result = agent.run("optimize_price_for_category_X", data=my_category_data)
+print(result["explanation"])
+```
+
+The agent should call a pipeline task instead of invoking raw econometric or forecasting models directly.
 
 ## Tool Registry
 

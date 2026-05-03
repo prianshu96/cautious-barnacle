@@ -7,26 +7,46 @@ ml_econometrics/
 ├── ml/
 │   ├── classifiers/          # Classification algorithms
 │   ├── regressors/           # Regression models
-│   ├── unsupervised/         # Clustering, dimensionality reduction
-│   └── feature_engineering/  # Feature generation and selection
+│   ├── unsupervised/         # Clustering and latent factor models
+│   ├── feature_engineering/  # Feature generation and selection
+│   ├── foundations.py        # probability, statistics, and optimization foundations
+│   └── deep_learning.py      # neural networks, transformers, and sequence models
 │
 ├── timeseries/
-│   ├── forecasting/          # ARIMA, exponential smoothing, neural networks
-│   ├── decomposition/        # STL, seasonal decomposition
-│   ├── analysis/             # ACF, PACF, stationarity tests
-│   └── preprocessing/        # Differencing, scaling, missing values
+│   ├── forecasting.py        # ARIMA, exponential smoothing, and forecasting interfaces
+│   ├── decomposition.py      # STL, seasonal decomposition, and trend-cycle separation
+│   ├── analysis.py           # ACF, PACF, stationarity tests, and diagnostics
+│   ├── preprocessing.py      # Differencing, scaling, missing data handling
+│   ├── state_space.py        # State space models and smoother interfaces
+│   ├── kalman.py             # Kalman filter, smoother, and initialization
+│   ├── nonlinear.py          # Nonlinear filtering, EKF, UKF, particle filtering
+│   └── diagnostics.py        # Forecast error tests, outlier detection, structural breaks
 │
 ├── econometrics/
-│   ├── models/               # OLS, GLM, fixed effects, IV
-│   ├── estimation/           # MLE, GMM, regression methods
-│   └── analysis/             # Diagnostic tests, hypothesis testing
+│   ├── fundamentals.py       # Conditional expectations, asymptotics, and projections
+│   ├── linear.py             # OLS, IV, score tests, and heteroskedasticity-robust inference
+│   ├── systems.py            # System OLS, GLS, SUR, and 3SLS estimation
+│   ├── panel.py              # Fixed/re random effects, first differencing, Hausman tests
+│   ├── nonlinear.py          # M-estimation, MLE, GMM, and minimum distance estimation
+│   ├── causality.py          # Treatment effect estimation, IV, propensity scores
+│   ├── count.py              # Poisson, negative binomial, and fractional logit models
+│   ├── duration.py           # Hazard models, survival analysis, and duration estimation
+│   ├── models.py             # Shared model interfaces and wrappers
+│   ├── estimation.py         # Estimation utilities and common solvers
+│   └── analysis.py           # Diagnostic tests, specification checks, and inference
+│
+├── pipelines/
+│   ├── pricing.py            # Pricing optimization and simulation
+│   ├── forecasting.py        # Demand and planning forecasting pipelines
+│   └── elasticity.py         # Elasticity estimation and demand response
 │
 ├── utils/
-│   ├── data_handling.py      # Load, clean, transform data
+│   ├── data_handling.py      # Load, clean, and transform data
 │   └── validators.py         # Data validation and assumption checks
 │
 └── agents/
-    └── tools_registry.py     # AI agent tool registration and management
+    ├── tools_registry.py     # AI agent tool registration and management
+    └── agent.py              # Decision-agent facade that calls pipelines
 ```
 
 ## Design Principles

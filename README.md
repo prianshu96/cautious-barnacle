@@ -60,8 +60,37 @@ from ml_econometrics.utils import data_handling, validators
 ```
 ml_econometrics/
 ├── ml/               # Machine learning tools
+│   ├── classifiers/          # classification algorithms
+│   ├── regressors/           # regression models
+│   ├── unsupervised/         # clustering and latent models
+│   ├── feature_engineering/  # feature generation and selection
+│   ├── foundations.py        # probability, statistics, and optimization
+│   └── deep_learning.py      # neural networks, transformers, and sequence models
 ├── timeseries/       # Time series analysis
+│   ├── forecasting.py        # ARIMA, exponential smoothing, neural forecasting
+│   ├── decomposition.py      # STL, seasonal decomposition, state space components
+│   ├── analysis.py           # ACF, PACF, stationarity, and diagnostics
+│   ├── preprocessing.py      # differencing, scaling, missing values
+│   ├── state_space.py        # state space models and Kalman smoothing
+│   ├── kalman.py             # Kalman filter and initialization
+│   ├── nonlinear.py          # EKF, UKF, particle filtering, non-Gaussian models
+│   └── diagnostics.py        # forecast error tests, outlier detection
 ├── econometrics/     # Econometric models
+│   ├── fundamentals.py       # conditional expectations and asymptotic theory
+│   ├── linear.py             # OLS, IV, robust inference, and single-equation models
+│   ├── systems.py            # system OLS, GLS, SUR, and 3SLS
+│   ├── panel.py              # fixed effects, random effects, and panel estimators
+│   ├── nonlinear.py          # M-estimation, MLE, GMM, and minimum distance
+│   ├── causality.py          # treatment effects, IV, and causal estimands
+│   ├── count.py              # Poisson, negative binomial, and count regression
+│   ├── duration.py           # hazard models and duration analysis
+│   ├── models.py             # model wrappers and shared structures
+│   ├── estimation.py         # general estimation utilities
+│   └── analysis.py           # diagnostic tests and specification checks
+├── pipelines/        # Decision-system pipelines for end-to-end workflows
+│   ├── pricing.py            # pricing optimization and simulation
+│   ├── forecasting.py        # demand and planning forecasting pipelines
+│   └── elasticity.py         # elasticity estimation and demand response
 ├── utils/            # Utilities
 └── agents/           # AI agent integration
 tests/               # Test suite

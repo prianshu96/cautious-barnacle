@@ -12,6 +12,7 @@ from . import timeseries
 from . import econometrics
 from . import utils
 from . import agents
+from . import pipelines
 
 __all__ = [
     "ml",
@@ -19,4 +20,5 @@ __all__ = [
     "econometrics",
     "utils",
     "agents",
+    "pipelines",
 ]
